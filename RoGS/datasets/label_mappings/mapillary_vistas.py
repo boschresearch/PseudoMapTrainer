@@ -99,7 +99,7 @@ class MapillaryVistasV2(MapillaryVistas):
             label_remaps[14, :] = 2  # Crosswalk - Plain -> crosswalk
             label_remaps[15, :] = 4  # Curb Cut -> Boundary
             label_remaps[16, :] = 4  # Driveway -> Boundary
-            label_remaps[21:23, :] = 3  # Road,  Road Shoulder, Service Lane  -> Road
+            label_remaps[21:24, :] = 3  # Road, Road Shoulder, Service Lane -> Road
             label_remaps[24, :] = 4  # Sidewalk -> Boundary
             label_remaps[25, :] = 4  # Traffic Island -> Boundary
             label_remaps[35:38, :] = 1  # marking--continuous--[dashed,solid,zigzag] -> lane
@@ -126,10 +126,10 @@ class MapillaryVistasV2(MapillaryVistas):
         mask = np.ones_like(label)
         label_off_road = ((0 <= label) & (label <= 3)) | ((5 <= label) & (label <= 7)) | \
             ((11 <= label) & (label <= 12)) | ((17 <= label) & (label <= 20)) | ((26 <= label) & (label <= 34)) | \
-            ((59 <= label) & (label <= 62)) | ((64 <= label) & (label <= 73)) | (75 <= label) 
+            ((59 <= label) & (label <= 62)) | ((64 <= label) & (label <= 68)) | ((70 <= label) & (label <= 73)) | (75 <= label)
 
         # dilate iteration 2 for moving objects
-        label_movable = ((105 <= label) & (label <= 117))
+        label_movable = ((105 <= label) & (label <= 116))
         kernel = np.ones((10, 10), dtype=np.uint8)
         label_movable = cv2.dilate(label_movable.astype(np.uint8), kernel, 2).astype(bool)
 

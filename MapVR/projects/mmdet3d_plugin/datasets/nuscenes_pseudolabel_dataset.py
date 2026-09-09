@@ -36,7 +36,7 @@ def get_nusc_onmap_label_remaps():
     colors[14, :] = CLS_PED_CROSS  # Crosswalk - Plain -> crosswalk
     colors[15, :] = CLS_BOUNDARY  # Curb Cut -> Boundary
     colors[16, :] = CLS_BOUNDARY  # Driveway -> Boundary
-    colors[21:23, :] = CLS_ROAD  # Road,  Road Shoulder, Service Lane  -> Road
+    colors[21:24, :] = CLS_ROAD  # Road, Road Shoulder, Service Lane -> Road
     colors[24, :] = CLS_BOUNDARY  # Sidewalk -> Boundary
     colors[25, :] = CLS_BOUNDARY  # Traffic Island -> Boundary
     colors[35:38, :] = CLS_DIVIDER  # marking--continuous--[dashed,solid,zigzag] -> lane

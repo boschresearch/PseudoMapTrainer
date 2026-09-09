@@ -227,9 +227,9 @@ def _extract_long_paths(adjacency, min_length=40):
         start_pixel = next(iter(adjacency))
         path = _find_longest_path_in_component(adjacency, start_pixel)
         if len(path) < min_length:
-            # no sufficiently long path remains
-            break
-        polylines.append(path)
+            path = _find_connected_component(adjacency, start_pixel)
+        else:
+            polylines.append(path)
         # remove used pixels from adjacency
         for p in path:
             neighbors = adjacency.pop(p, [])
@@ -238,6 +238,17 @@ def _extract_long_paths(adjacency, min_length=40):
                     adjacency[nbr] = [x for x in adjacency[nbr] if x != p]
 
     return polylines
+
+
+def _find_connected_component(adjacency, start_pixel):
+    component = {start_pixel}
+    queue = deque([start_pixel])
+    while queue:
+        for neighbor in adjacency[queue.popleft()]:
+            if neighbor not in component:
+                component.add(neighbor)
+                queue.append(neighbor)
+    return component
 
 
 def _iterative_approx(polyline, max_points, initial_epsilon, epsilon_step, closed):

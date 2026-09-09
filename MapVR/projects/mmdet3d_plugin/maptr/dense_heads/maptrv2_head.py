@@ -575,7 +575,7 @@ class MapTRv2Head(DETRHead):
             # labels for cls loss
             o2m_pred_assinged = o2m_assign_matrix.any(-1)
             o2m_matched_pred_idx = o2m_pred_assinged.nonzero()[:,0]
-            o2m_matched_gt_idx_first = o2m_assign_matrix.to(int).argmin(-1)[o2m_pred_assinged]
+            o2m_matched_gt_idx_first = o2m_assign_matrix.to(int).argmax(-1)[o2m_pred_assinged]
 
             labels[o2m_matched_pred_idx] = gt_labels[o2m_matched_gt_idx_first]
             label_weights[o2m_matched_pred_idx] = 1
@@ -762,7 +762,7 @@ class MapTRv2Head(DETRHead):
             pts_preds[pts_filter], 
             normalized_pts_targets[pts_filter], 
             pts_weights[pts_filter],
-            avg_factor=num_total_pos if self.constant_pts_avg_factor else pts_weights[pts_filter].all(-1).all(-1).sum()
+            avg_factor=num_total_pos if self.constant_pts_avg_factor else pts_weights[pts_filter].all(-1).all(-1).sum().clamp_min(1)
         )
         if self.ignore_pts_loss:
             loss_pts *= 0
@@ -831,7 +831,7 @@ class MapTRv2Head(DETRHead):
                 denormed_pts_preds_dir[isnotnan, 1:, :], 
                 pts_targets_dir[isnotnan, :-1, :],
                 dir_weights[isnotnan, 1:],
-                avg_factor=dir_weights[isnotnan, 1:].any(-1).sum()
+                avg_factor=dir_weights[isnotnan, 1:].any(-1).sum().clamp_min(1)
             )
         else:
             pts_targets_dir = pts_targets[:, self.dir_interval:,:] - pts_targets[:,:-self.dir_interval,:]
@@ -839,7 +839,7 @@ class MapTRv2Head(DETRHead):
                 denormed_pts_preds_dir[isnotnan,:, :],
                 pts_targets_dir[isnotnan, :, :],
                 dir_weights[isnotnan,:],
-                avg_factor=dir_weights[isnotnan, :].any(-1).sum()
+                avg_factor=dir_weights[isnotnan, :].any(-1).sum().clamp_min(1)
             )
 
 
@@ -1031,4 +1031,3 @@ class MapTRv2Head(DETRHead):
             ret_list.append([bboxes, scores, labels, pts])
 
         return ret_list
-

@@ -123,7 +123,7 @@ def produce_maptr_bevs(configs):
             # crop the vectors to mitigate border effects
             for key in map_vectors.keys():
                 new_vectors = []
-                is_polygon = key in ["crosswalk"]
+                is_polygon = key == "ped_crossing"
                 for vector in map_vectors[key]:
                     new_vectors += vectorize_mask.clip_polyline(vector, bev_mask.shape[1], bev_mask.shape[0], pad_width, polygon=is_polygon)    
                 map_vectors[key] = new_vectors

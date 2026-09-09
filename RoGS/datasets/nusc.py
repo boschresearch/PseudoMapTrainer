@@ -226,7 +226,7 @@ class NuscDataset(BaseDataset):
 
         self.road_pointcloud = {
             k: np.concatenate([road_pointcloud[s][k] for s in road_pointcloud.keys()], axis=0) for k in ("xyz", "rgb", "label")
-        } if self.use_depth and self.use_lidar else None
+        } if self.use_lidar else None
 
 
     def relativize_poses(self):
@@ -460,6 +460,5 @@ class NuscDataset(BaseDataset):
         step_dist   = np.linalg.norm(np.diff(xy, axis=0), axis=1)   # metres
         total_dist  = step_dist.sum()
         return total_dist < dist_threshold
-
 
 
